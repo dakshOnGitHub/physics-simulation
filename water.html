@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Water Simulation</title>
+  <Style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;  /* left-right */
+      align-items: center;      /* up-down */
+      background-color: #eef2f6;
+      color: #1f2d3d;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+    }
+    canvas {
+      display: block;
+    }
+    header {
+      position: absolute;
+      top: 28px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .slider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slider input {
+      width: 180px;
+      accent-color: #1f5fd6;
+    }
+    #viscosityValue {
+      width: 32px;                          /* stops the slider shifting as the number changes */
+      font-variant-numeric: tabular-nums;
+    }
+    .switch {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background-color: #1f5fd6;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .switch:hover {
+      background-color: #184cab;
+    }
+    .switch:focus-visible {
+      outline: 2px solid #1f2d3d;
+      outline-offset: 2px;
+    }
+    .help {
+      position: absolute;
+      bottom: 40px;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      text-align: center;
+      color: #51606f;
+    }
+    kbd {
+      margin-left: 14px;
+      padding: 2px 7px;
+      border: 1px solid #b9c4d0;
+      border-radius: 4px;
+      background-color: #ffffff;
+      font-family: inherit;
+      color: #1f2d3d;
+    }
+  </Style>
+</head>
+<body>
+  <header>
+    <h1>Water Simulation</h1>
+    <label class="slider">
+      Viscosity
+      <input type="range" id="viscosity" min="0" max="1" step="0.05" value="0.1">
+      <span id="viscosityValue">0.1</span>
+    </label>
+  </header>
+
+  <a class="switch" href="index.html">Bouncing balls</a>
+
+  <canvas id="canvas" width="600" height="400"></canvas>
+
+  <p class="help">
+    Click to drop water. Drag the walls to make waves.
+    <kbd>P</kbd> Pause
+    <kbd>C</kbd> Reset
+  </p>
+
+  <script src="water.js"></script>
+</body>
+</html>
