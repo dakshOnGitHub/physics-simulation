@@ -13,7 +13,7 @@ class ball {
     m = 1;  // mass of the ball (kg)
     dt = 1/60;  // time step (s)
     KE = 0.5 * this.m * this.vy ** 2;  // kinetic energy
-    elasticity = 0.8;  // coefficient of restitution (bounciness)
+    elasticity = 0.75;  // coefficient of restitution (bounciness)
     fc = 0.99; // rolling friction coefficient
 
     constructor(x, y, radius, color){ // constructor for the ball class
